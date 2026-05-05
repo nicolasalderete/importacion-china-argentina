@@ -1,0 +1,66 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Cambiá este modelo según tu proveedor.
+  // Ejecutá: opencode models --refresh
+  "model": "anthropic/claude-sonnet-4-5",
+
+  "autoupdate": true,
+
+  "permission": {
+    "read": "allow",
+    "glob": "allow",
+    "grep": "allow",
+    "list": "allow",
+    "websearch": "ask",
+    "webfetch": "ask",
+    "skill": {
+      "*": "allow"
+    },
+    "edit": "ask",
+    "bash": {
+      "*": "ask",
+      "git status": "allow",
+      "git diff*": "allow",
+      "git log*": "allow",
+      "ls*": "allow",
+      "cat *": "allow",
+      "find *": "allow",
+      "mkdir *": "ask",
+      "touch *": "ask",
+      "python *": "ask",
+      "npm *": "ask",
+      "git add *": "ask",
+      "git commit *": "ask",
+      "git push*": "deny",
+      "rm -rf *": "deny"
+    },
+    "task": "allow",
+    "todowrite": "allow"
+  },
+
+  "agent": {
+    "ceo-orchestrator": {
+      "mode": "primary",
+      "temperature": 0.2,
+      "permission": {
+        "task": {
+          "*": "deny",
+          "product-scout": "allow",
+          "market-analyst": "allow",
+          "supplier-scout": "allow",
+          "import-compliance": "allow",
+          "financial-analyst": "allow",
+          "marketing-strategist": "allow",
+          "content-creator": "allow",
+          "operations-planner": "allow",
+          "risk-auditor": "allow",
+          "documentation-manager": "allow"
+        },
+        "edit": "ask",
+        "websearch": "ask",
+        "webfetch": "ask"
+      }
+    }
+  }
+}
